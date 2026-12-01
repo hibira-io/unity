@@ -27,11 +27,12 @@ The package depends on no other Unity packages.
 Online service
 --------------
 
-The package is a client for Hibira (https://hibira.io), a hosted realtime
-service, and for other servers that implement the Pusher Channels protocol.
-Using it with Hibira needs a Hibira account; the Free plan is enough to build
-and test. The package itself has no feature limits, license checks or DRM:
-every feature works the same whatever the account's plan.
+The package is a client for the open Pusher Channels protocol. It works with
+any compatible server: one you host yourself, such as Laravel Reverb or
+Soketi, or a hosted service such as Hibira (https://hibira.io). It does not
+require registration with any particular service. The package has no feature
+limits, license checks or DRM: every feature works the same on any compatible
+server.
 
 Trademarks
 ----------
