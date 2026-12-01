@@ -33,10 +33,12 @@ package itself still supports 2021.3, so list that as the lowest version.
    https://hibira.io: its landing page has no Buy Now or Add to Cart buttons
    and no links to other marketplaces (Asset Store Content Transparency 1.7.2);
    keep it that way.
-7. Hibira is an online service that needs an account, so the product must be
-   registered as a Verified Solution at https://create.unity.com/contact-vs
-   before the Asset Store accepts it. The package itself must keep having no
-   feature limits, license checks or DRM.
+7. Keep the listing about the Pusher protocol, with Hibira as one hosted
+   option. A listing that requires a Hibira account counts as an online
+   service that needs registration, which the Asset Store accepts only from a
+   registered Verified Solution (https://create.unity.com/contact-vs); it
+   declined 0.3.1 for that on 2026-12-01. The package itself must keep having
+   no feature limits, license checks or DRM.
 
 Every upload needs `Third-Party Notices.txt` in the package (build.py adds it)
 and the third-party line in the description below.
@@ -98,13 +100,13 @@ Play mode would make a good fourth screenshot once one is taken in the Editor.
 **Keywords:** multiplayer, realtime, websocket, lobby, matchmaking, presence, chat, webgl, pusher, networking
 
 **Summary (short description):**
-Realtime channels, presence, game rooms and matchmaking for Unity, WebGL included. No game server to run.
+Pusher-protocol realtime client for Unity: channels, presence, game rooms and matchmaking, WebGL included. Works with self-hosted or hosted servers.
 
 **Description:**
 
-Hibira Realtime adds live multiplayer features to your game without a game server to host. It is a plain C# client for Hibira, a hosted realtime service, and for any server that speaks the Pusher Channels protocol.
+Hibira Realtime is a plain C# client for the Pusher Channels protocol. It connects your game to any Pusher-compatible WebSocket server: one you host yourself, such as Laravel Reverb or Soketi, or a hosted service such as Hibira. Set the server's host, port and app key, and the package does the rest.
 
-Good for turn-based, casual and party games, lobbies, chat, live scores and anything else where a message only needs to arrive in well under a second. It is not meant for fast action games that need tick sync.
+It adds live multiplayer features without a game server of your own: turn-based, casual and party games, lobbies, chat, live scores, and anything else where a message only needs to arrive in well under a second. It is not meant for fast action games that need tick sync.
 
 **Features**
 • Public, private and presence channels, with who's online, joins and leaves
@@ -119,11 +121,11 @@ Good for turn-based, casual and party games, lobbies, chat, live scores and anyt
 • No dependencies on other packages
 
 **Getting started**
-1. Create a free app at hibira.io (100 connections, no card).
-2. Add the Hibira Connection component to a GameObject and enter your app key, or create a HibiraClient in code.
-3. Subscribe to a channel and bind to events. The included documentation covers private and presence channels, rooms and matchmaking.
+1. Point the client at your Pusher-compatible server: set Host, Port and the app key in the Hibira Connection component, or in HibiraOptions in code. Client events must be enabled on the server for rooms and matchmaking.
+2. Subscribe to a channel and bind to events. The included documentation covers private and presence channels, rooms and matchmaking.
+3. For private and presence channels, your backend signs subscriptions with the app secret, which never goes into the game build.
 
-A Hibira account is required; the Free plan is enough to build and test. Your backend signs private and presence channels with the app secret, which never goes into the game build.
+Every feature works the same on any compatible server. There are no feature limits, license checks or DRM in the package.
 
 Documentation and source: https://github.com/hibira-io/unity
 
@@ -143,4 +145,4 @@ If the package is already installed from git through the Package Manager, remove
 
 ## 中文摘要
 
-這裡是把 Hibira Realtime 上架 Unity Asset Store（免費）所需的全部材料：`export.sh` 把套件複製成 Asset Store 要求的 `Assets/Hibira/Realtime` 結構；`images/` 有 icon、card、cover、social 圖與三張截圖，尺寸都符合 Publisher Portal 的要求；上方是可直接貼上的英文上架文案。上傳需要 Unity 2022.3 以上（套件本身仍支援 2021.3）。之後每次打 `v*` tag，CI 會用 `build.py` 直接產生 `.unitypackage` 並附到 GitHub Release，不需要 Unity 授權；只要在 Uploader 選 From .unitypackage 上傳，再到 Publisher Portal 送審。首次流程：開一個 Unity 2022.3 空專案，執行 `export.sh`，在 Editor 用 Asset Store Publishing Tools 上傳 `Assets/Hibira`，再到 Publisher Portal 填文案、上傳圖片並送審。上傳與送審需要在 Unity Editor 與 Publisher Portal 登入，只能由帳號擁有者操作。套件內含 `Third-Party Notices.txt`（說明沒有第三方元件），描述末尾要保留對應的第三方授權說明；Asset Store 版不附 MIT LICENSE（改由 Asset Store EULA 涵蓋）。Hibira 是需要註冊帳號的線上服務，必須先在 https://create.unity.com/contact-vs 登記為 Verified Solution；套件本身不得有功能限制或 DRM。Publisher 網站用 https://hibira.io，首頁不能有購買按鈕或其他市集的連結。
+這裡是把 Hibira Realtime 上架 Unity Asset Store（免費）所需的全部材料：`export.sh` 把套件複製成 Asset Store 要求的 `Assets/Hibira/Realtime` 結構；`images/` 有 icon、card、cover、social 圖與三張截圖，尺寸都符合 Publisher Portal 的要求；上方是可直接貼上的英文上架文案。上傳需要 Unity 2022.3 以上（套件本身仍支援 2021.3）。之後每次打 `v*` tag，CI 會用 `build.py` 直接產生 `.unitypackage` 並附到 GitHub Release，不需要 Unity 授權；只要在 Uploader 選 From .unitypackage 上傳，再到 Publisher Portal 送審。首次流程：開一個 Unity 2022.3 空專案，執行 `export.sh`，在 Editor 用 Asset Store Publishing Tools 上傳 `Assets/Hibira`，再到 Publisher Portal 填文案、上傳圖片並送審。上傳與送審需要在 Unity Editor 與 Publisher Portal 登入，只能由帳號擁有者操作。套件內含 `Third-Party Notices.txt`（說明沒有第三方元件），描述末尾要保留對應的第三方授權說明；Asset Store 版不附 MIT LICENSE（改由 Asset Store EULA 涵蓋）。上架文案要寫成通用的 Pusher 協定 client（可接 Reverb、Soketi 等），Hibira 只是託管選項之一；若寫成「必須註冊 Hibira 帳號」，會被當成需要登記 Verified Solution 的線上服務而退件（2026-12-01）。套件本身不得有功能限制或 DRM。Publisher 網站用 https://hibira.io，首頁不能有購買按鈕或其他市集的連結。
